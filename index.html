@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="kulikoVcoach — тренер высшей категории. Конькобежный спорт, триатлон, силовая подготовка. Спортивная наука: лактат, VBT, TrainingPeaks. 30 лет в спорте, тренер с 2008 года." />
+    <meta name="theme-color" content="#04070d" />
+    <meta property="og:title" content="kulikoVcoach — Sport Science Coaching" />
+    <meta property="og:description" content="Скорость. Выносливость. Наука. Тренер высшей категории: коньки, триатлон, силовые." />
+    <meta property="og:type" content="website" />
+    <title>kulikoVcoach — спортивный тренер | Sport Science</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Тема и язык до первой отрисовки — без «вспышки» неверной темы
+      (function () {
+        try {
+          var t = localStorage.getItem('kc-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.dataset.theme = t;
+          var l = localStorage.getItem('kc-lang');
+          document.documentElement.lang = l === 'en' ? 'en' : 'ru';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

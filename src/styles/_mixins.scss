@@ -1,0 +1,44 @@
+@mixin respond($w) {
+  @media (max-width: #{$w}px) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: min(var(--container), 100% - 48px);
+  margin-inline: auto;
+
+  @media (max-width: 520px) {
+    width: calc(100% - 32px);
+  }
+}
+
+@mixin glass {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+}
+
+@mixin grad-text {
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}

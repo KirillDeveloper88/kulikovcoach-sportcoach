@@ -1,0 +1,124 @@
+// ============================================================
+//  kulikoVcoach · дизайн-токены
+//  Палитра «спортивной лаборатории»: электрический синий + ледяной
+//  циан (лёд/скорость), сигнальный красный (пульс/лактат), кислотный
+//  лайм (мощность/скорость штанги), янтарь (порог), маджента (триатлон).
+// ============================================================
+
+:root {
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --nav-h: 76px;
+  --container: 1200px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg0: #04070d;
+  --bg1: #070c16;
+  --bg2: #0c1424;
+  --bg3: #111c30;
+  --surface: rgba(12, 20, 36, 0.66);
+  --surface-solid: #0c1424;
+  --overlay: rgba(4, 7, 13, 0.78);
+  --scrim: rgba(3, 6, 12, 0.62);
+
+  --ink: #e9f1ff;
+  --ink-dim: #9db0ca;
+  --ink-faint: #7b8ca7;
+
+  --line: rgba(122, 163, 255, 0.16);
+  --line-strong: rgba(122, 163, 255, 0.34);
+
+  --blue: #4287ff;
+  --cyan: #38d9ff;
+  --red: #ff4757;
+  --lime: #a3ff3f;
+  --amber: #ffb224;
+  --magenta: #ff4fd8;
+
+  --success: #3ddc84;
+  --warn: #ffb224;
+  --danger: #ff4757;
+  --info: #38d9ff;
+
+  // Текст поверх акцентных градиентов: в тёмной теме они яркие,
+  // поэтому подпись должна быть тёмной (контраст ≥ 5.1:1 на всём градиенте).
+  --on-accent: #04070d;
+
+  --glow-blue: rgba(66, 135, 255, 0.35);
+  --glow-cyan: rgba(56, 217, 255, 0.28);
+  --glow-red: rgba(255, 71, 87, 0.3);
+
+  --grad-hero: linear-gradient(100deg, #4287ff, #38d9ff 45%, #ff4fd8);
+  --grad-cta: linear-gradient(120deg, #4287ff, #38d9ff);
+  --grad-fire: linear-gradient(120deg, #ffb224, #ff4757);
+  --grad-power: linear-gradient(120deg, #a3ff3f, #38d9ff);
+
+  --shadow-card: 0 18px 50px rgba(2, 6, 16, 0.55);
+  --grid-line: rgba(122, 163, 255, 0.055);
+  --grain-opacity: 0.05;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg0: #e9eff7;
+  --bg1: #f3f7fc;
+  --bg2: #ffffff;
+  --bg3: #f7fafd;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-solid: #ffffff;
+  --overlay: rgba(233, 239, 247, 0.86);
+  --scrim: rgba(20, 32, 54, 0.34);
+
+  --ink: #0a1428;
+  --ink-dim: #42536e;
+  --ink-faint: #57647a;
+
+  --line: rgba(16, 42, 92, 0.14);
+  --line-strong: rgba(16, 42, 92, 0.32);
+
+  --blue: #1149f5;
+  --cyan: #096a8b;
+  --red: #bb1b2e;
+  --lime: #3e7000;
+  --amber: #8f5600;
+  --magenta: #b11692;
+
+  --success: #0f7a45;
+  --warn: #8f5600;
+  --danger: #bb1b2e;
+  --info: #096a8b;
+
+  // В светлой теме градиенты достаточно тёмные — подпись белая.
+  --on-accent: #ffffff;
+
+  --glow-blue: rgba(28, 92, 255, 0.2);
+  --glow-cyan: rgba(9, 106, 139, 0.22);
+  --glow-red: rgba(187, 27, 46, 0.18);
+
+  --grad-hero: linear-gradient(100deg, #1149f5, #0a739c 45%, #b0188f);
+  --grad-cta: linear-gradient(120deg, #1149f5, #046581);
+  --grad-fire: linear-gradient(120deg, #8f5600, #bb1b2e);
+  --grad-power: linear-gradient(120deg, #3e7000, #0a739c);
+
+  --shadow-card: 0 18px 44px rgba(23, 48, 96, 0.14);
+  --grid-line: rgba(16, 42, 92, 0.05);
+  --grain-opacity: 0.04;
+}
+
+// Категории блога / дисциплины — свой цвет у каждой
+.cat-method    { --cat: var(--blue); }
+.cat-skating   { --cat: var(--cyan); }
+.cat-triathlon { --cat: var(--magenta); }
+.cat-strength  { --cat: var(--lime); }

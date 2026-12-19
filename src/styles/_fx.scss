@@ -1,0 +1,300 @@
+@use 'mixins' as *;
+
+// ---------- Scroll reveal ----------
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out), filter 0.75s var(--ease-out);
+  transition-delay: var(--d, 0s);
+  will-change: transform, opacity;
+}
+[data-reveal='left']  { transform: translateX(-36px); }
+[data-reveal='right'] { transform: translateX(36px); }
+[data-reveal='zoom']  { transform: scale(0.92); }
+[data-reveal='blur']  { transform: none; filter: blur(12px); }
+[data-reveal].is-in   { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+}
+
+// ---------- Вход страницы ----------
+.page-enter {
+  animation: pageIn 0.6s var(--ease-out) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ---------- Aurora + сетка + зерно ----------
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+
+  :root[data-theme='light'] & {
+    mix-blend-mode: multiply;
+    opacity: 0.22;
+  }
+
+  &.b1 {
+    width: 560px; height: 560px;
+    top: -180px; left: -120px;
+    background: radial-gradient(circle, var(--blue), transparent 65%);
+    animation: drift1 26s ease-in-out infinite alternate;
+  }
+  &.b2 {
+    width: 520px; height: 520px;
+    top: 10%; right: -160px;
+    background: radial-gradient(circle, var(--magenta), transparent 65%);
+    animation: drift2 32s ease-in-out infinite alternate;
+  }
+  &.b3 {
+    width: 620px; height: 620px;
+    bottom: -240px; left: 30%;
+    background: radial-gradient(circle, var(--cyan), transparent 65%);
+    animation: drift3 38s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift1 { to { transform: translate(140px, 90px) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-120px, 120px) scale(0.9); } }
+@keyframes drift3 { to { transform: translate(-160px, -80px) scale(1.1); } }
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 30%, transparent 75%);
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 2400;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grainShift 1.2s steps(4) infinite;
+}
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2%, 1%); }
+  50%  { transform: translate(1%, -2%); }
+  75%  { transform: translate(-1%, 2%); }
+  100% { transform: translate(2%, -1%); }
+}
+
+// ---------- Пульс-точка ----------
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--glow-red);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid var(--red);
+    animation: pulseRing 1.6s var(--ease-out) infinite;
+  }
+}
+@keyframes pulseRing {
+  0%   { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+// ---------- Marquee-тикер ----------
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--bg1);
+  padding: 16px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  animation: marqueeMove var(--speed, 36s) linear infinite;
+
+  .marquee:hover & { animation-play-state: paused; }
+}
+
+.marquee-item {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+
+  b { color: var(--cyan); font-weight: 700; }
+  i { font-style: normal; color: var(--ink-faint); }
+}
+
+@keyframes marqueeMove {
+  to { transform: translateX(-50%); }
+}
+
+// ---------- ЭКГ-линия ----------
+.ecg-line {
+  width: 100%;
+  height: 44px;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2;
+    stroke-linecap: round;
+    // pathLength="1" в разметке → dash-единицы безразмерные,
+    // поэтому линия всегда прорисовывается до самого конца.
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: ecgDraw 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px var(--glow-cyan));
+
+    @media (prefers-reduced-motion: reduce) {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+}
+@keyframes ecgDraw {
+  0%   { stroke-dashoffset: 1; opacity: 0; }
+  6%   { opacity: 1; }
+  62%  { stroke-dashoffset: 0; opacity: 1; }
+  88%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+// ---------- Появление заголовка ----------
+// Строки hero проявляются плавно, текст сразу настоящий (без scramble-шума).
+.hero-line {
+  animation: heroReveal 1s var(--ease-out) both;
+}
+
+.hero-line-2 {
+  animation-delay: 0.16s;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line { animation: none; }
+}
+
+// ---------- Кастомный курсор ----------
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2600;
+  pointer-events: none;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--glow-cyan);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid color-mix(in srgb, var(--cyan) 65%, transparent);
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out),
+    border-color 0.25s, background-color 0.25s;
+
+  &.is-hover {
+    width: 56px;
+    height: 56px;
+    border-color: var(--magenta);
+    background: color-mix(in srgb, var(--magenta) 8%, transparent);
+  }
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+// ---------- Плавающие метрики героя ----------
+.float-chip { animation: floatY 5s ease-in-out infinite; }
+@keyframes floatY {
+  50% { transform: translateY(-8px); }
+}
+
+// ---------- Tilt-карточки ----------
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+  transform-style: preserve-3d;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 50%),
+    color-mix(in srgb, var(--cat, var(--cyan)) 14%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  .tilt:hover & { opacity: 1; }
+}
+
+// ---------- Медленное вращение (кольца арта) ----------
+.spin-slow     { animation: spin 24s linear infinite; transform-origin: center; }
+.spin-slower   { animation: spin 40s linear infinite reverse; transform-origin: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ---------- Сканирующая линия на арте ----------
+.scanline {
+  animation: scanMove 4.5s ease-in-out infinite;
+}
+@keyframes scanMove {
+  0%, 100% { transform: translateY(-46%); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  50%      { transform: translateY(46%); }
+}
