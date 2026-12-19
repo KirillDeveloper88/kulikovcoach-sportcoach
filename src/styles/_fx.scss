@@ -14,6 +14,13 @@
 [data-reveal='blur']  { transform: none; filter: blur(12px); }
 [data-reveal].is-in   { opacity: 1; transform: none; filter: none; }
 
+// На узких экранах не сдвигаем блоки по горизонтали: запас по ширине
+// маленький, и такой сдвиг выталкивает контент за край экрана.
+@media (max-width: 720px) {
+  [data-reveal='left'],
+  [data-reveal='right'] { transform: translateY(28px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
 }

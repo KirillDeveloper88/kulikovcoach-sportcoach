@@ -13,6 +13,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 16px);
   -webkit-text-size-adjust: 100%;
+  // Страховка от горизонтального скролла: reveal-анимации сдвигают блоки
+  // по X, и на мобильных это расширяло layout viewport (iPhone: 390 → 410).
+  // clip не создаёт контейнер прокрутки, в отличие от hidden.
+  overflow-x: clip;
 }
 
 body {
