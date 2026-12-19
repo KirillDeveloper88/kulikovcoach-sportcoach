@@ -6,6 +6,8 @@
 
 **Скорость. Выносливость. Наука.** · *Speed. Endurance. Science.*
 
+🔗 **Живой сайт:** https://kirilldeveloper88.github.io/kulikovcoach-sportcoach/
+
 ## Стек
 
 - **React 19** + **TypeScript** (strict)
@@ -46,3 +48,15 @@ npm run preview          # локальный просмотр сборки
 npm run check:contrast   # проверка контраста токенов по WCAG AA
 npm run verify           # контраст + сборка — то, что стоит гонять перед деплоем
 ```
+
+## Деплой
+
+Сайт собирается и публикуется на GitHub Pages автоматически: каждый пуш в `main`
+запускает workflow `.github/workflows/deploy.yml` (сборка → `dist` → Pages).
+
+- Публичный адрес: https://kirilldeveloper88.github.io/kulikovcoach-sportcoach/
+- `vite.config.ts` задаёт `base = /kulikovcoach-sportcoach/` для продакшен-сборки.
+- Роутинг — `HashRouter` (`/#/blog/...`), потому что GitHub Pages не умеет
+  отдавать `index.html` для вложенных путей SPA.
+
+Если имя репозитория изменится, поправьте `REPO_BASE` в `vite.config.ts`.
