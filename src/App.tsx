@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './core/theme';
 import { I18nProvider, useI18n } from './core/i18n';
 import { ToastProvider } from './core/toast';
@@ -63,10 +63,10 @@ export default function App() {
     <ThemeProvider>
       <I18nProvider>
         <ToastProvider>
-          <BrowserRouter>
+          <HashRouter>
             <ScrollManager />
             <Shell />
-          </BrowserRouter>
+          </HashRouter>
         </ToastProvider>
       </I18nProvider>
     </ThemeProvider>
