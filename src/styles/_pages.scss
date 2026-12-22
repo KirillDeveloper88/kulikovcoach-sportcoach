@@ -1,6 +1,12 @@
 @use 'mixins' as *;
 
-.section-first { padding-top: calc(var(--nav-h) + 64px); }
+.section-first {
+  padding-top: calc(var(--nav-h) + 64px);
+
+  // На мобильных шапка занимает почти всю ширину, и отступ в 64px под ней
+  // выглядит как пустая дыра — оставляем воздух, но вдвое меньше.
+  @include respond(720) { padding-top: calc(var(--nav-h) + 20px); }
+}
 
 // ================= HERO =================
 .hero {
@@ -10,6 +16,8 @@
   align-items: center;
   padding: calc(var(--nav-h) + 64px) 0 72px;
   overflow: hidden;
+
+  @include respond(720) { padding: calc(var(--nav-h) + 24px) 0 56px; }
 }
 
 .hero-canvas {
@@ -468,6 +476,8 @@
   position: relative;
   padding: calc(var(--nav-h) + 70px) 0 70px;
   overflow: hidden;
+
+  @include respond(720) { padding: calc(var(--nav-h) + 24px) 0 56px; }
 }
 
 .about-grid {
@@ -995,6 +1005,8 @@
   position: relative;
   padding: calc(var(--nav-h) + 66px) 0 30px;
   overflow: hidden;
+
+  @include respond(720) { padding: calc(var(--nav-h) + 24px) 0 26px; }
 
   .container { position: relative; z-index: 1; max-width: 900px; }
 }
