@@ -49,11 +49,70 @@ function glyphFor(d: Discipline) {
   );
 }
 
+/** Один сердечный цикл для нижней телеметрии фото-арта (ширина — 152px). */
+const ECG_BEAT = 'h20l6-6 6 12 6-6h14l5-3 5 3l6-18 7 26 6-12 5 4h66';
+/** 32px подводка + 4 цикла = ровно 640 единиц ширины viewBox — линия идёт от края до края. */
+const ECG_PATH = `M0 22h32${ECG_BEAT.repeat(4)}`;
+
+/**
+ * Фото спортсмена на «живом» фоне в стилистике спортивной лаборатории:
+ * дышащие ауры, дрейфующая сетка, орбиты-датчики и радарный сектор.
+ */
+function AthletePhoto({ athlete }: { athlete: Athlete }) {
+  const { L } = useI18n();
+  const uid = useId().replace(/:/g, '');
+  const disc = `hsl(${athlete.hue} 85% 60%)`;
+
+  return (
+    <div className="athlete-photo">
+      <span className="ap-aura" aria-hidden="true" />
+      <span className="ap-aura ap-aura-2" aria-hidden="true" />
+      <span className="ap-grid" aria-hidden="true" />
+      <div className="ap-stage">
+        <svg className="ap-orbit" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <circle
+            className="spin-slower"
+            cx="200" cy="228" r="164"
+            fill="none" stroke="var(--cat)" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="2 14"
+          />
+          <circle
+            className="spin-slow"
+            cx="200" cy="228" r="126"
+            fill="none" stroke={disc} strokeOpacity="0.34" strokeWidth="1.5" strokeDasharray="4 10"
+          />
+          <text
+            x="26" y="70"
+            fontFamily="var(--font-display)" fontWeight="900" fontSize="56"
+            fill="none" stroke={disc} strokeOpacity="0.45" strokeWidth="1.3"
+          >
+            {athlete.number}
+          </text>
+        </svg>
+        <span className="ap-sweep" aria-hidden="true" />
+        <img className="athlete-img" src={athlete.photo} alt={L(athlete.name)} loading="lazy" />
+        <svg className="ap-scan" viewBox="0 0 400 480" preserveAspectRatio="none" aria-hidden="true">
+          <rect className="art-scan" x="0" y="0" width="400" height="2.5" fill={disc} opacity="0.35" />
+        </svg>
+      </div>
+      <svg className="ap-ecg" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={`apw-${uid}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="var(--blue)" />
+            <stop offset="0.5" stopColor={disc} />
+            <stop offset="1" stopColor="var(--magenta)" />
+          </linearGradient>
+        </defs>
+        <path pathLength={1} style={{ stroke: `url(#apw-${uid})` }} d={ECG_PATH} />
+      </svg>
+    </div>
+  );
+}
+
 export function AthleteArt({ athlete }: { athlete: Athlete }) {
   const { L } = useI18n();
   const uid = useId().replace(/:/g, '');
   if (athlete.photo) {
-    return <img className="athlete-img" src={athlete.photo} alt={L(athlete.name)} loading="lazy" />;
+    return <AthletePhoto athlete={athlete} />;
   }
   const hue = athlete.hue;
   const disc = `hsl(${hue} 85% 60%)`;
@@ -227,8 +286,8 @@ export function AthleteModal({
             <h4 className="am-sub">{t('athlete.records')}</h4>
             <div className="am-stats">
               {athlete.stats.map((s) => (
-                <div key={s.value} className="am-stat">
-                  <span className="as-value">{s.value}</span>
+                <div key={L(s.label)} className="am-stat">
+                  <span className="as-value">{typeof s.value === 'string' ? s.value : L(s.value)}</span>
                   <span className="as-label">{L(s.label)}</span>
                 </div>
               ))}

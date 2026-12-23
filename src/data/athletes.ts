@@ -4,7 +4,8 @@ export type Discipline = 'skating' | 'triathlon' | 'strength';
 
 export interface AthleteStat {
   label: Localized<string>;
-  value: string;
+  /** Число или время — строка; статус достижения можно задать локализованно. */
+  value: Localized<string> | string;
 }
 
 export interface Athlete {
@@ -24,31 +25,35 @@ export interface Athlete {
 
 export const ATHLETES: Athlete[] = [
   {
-    id: 'anna',
+    id: 'korkina',
     number: '01',
-    hue: 195,
+    hue: 205,
     discipline: 'skating',
-    name: { ru: 'Анна В.', en: 'Anna V.' },
-    title: { ru: 'Рекордсменка России и области', en: 'National & regional record holder' },
-    achievement: { ru: 'Рекорд России на дистанции 500 м', en: 'Russian record over 500 m' },
+    name: { ru: 'Анастасия Коркина', en: 'Anastasia Korkina' },
+    title: {
+      ru: 'Победительница первенств России, призёрка чемпионатов России',
+      en: 'Winner of Russian junior championships, national championships medallist',
+    },
+    achievement: { ru: 'Рекордсменка России в командном спринте', en: 'Russian team sprint record holder' },
     distances: ['500 м', '1000 м'],
     stats: [
-      { label: { ru: '500 м', en: '500 m' }, value: '38.94' },
-      { label: { ru: '1000 м', en: '1000 m' }, value: '1:18.2' },
-      { label: { ru: 'Присед', en: 'Squat' }, value: '140 кг' },
+      { label: { ru: 'Первенства России', en: 'Russian junior championships' }, value: { ru: 'Победа', en: 'Winner' } },
+      { label: { ru: 'Чемпионаты России', en: 'Russian championships' }, value: { ru: 'Призёр', en: 'Medallist' } },
+      { label: { ru: 'Первенство мира (юниоры)', en: 'World junior championships' }, value: { ru: 'Призёр', en: 'Medallist' } },
     ],
     story: {
       ru: [
-        'Анна пришла с хорошей общефизической базой, но «плавающим» виражом: на скорости посадка разваливалась, и треть дистанции проезжалась на инерции. Первую половину сезона мы почти не трогали скорость — ставили технику и строили аэробную базу по ступенчатым лактатным тестам.',
-        'Силовую работу перевели на энкодер: тяжёлый присед с контролем скорости и прыжковые серии дали то, чего не хватало старту — мощность без потери частоты. Сектор первых 100 метров за зиму улучшился на 0.4 секунды.',
-        'Рекорд сложился из мелочей: стабильная посадка, точный первый шаг и выход из виража без «вставания». Рекорд России и области на 500 м — не потолок, а подтверждение, что методика работает: сейчас строим тысячу.',
+        'Анастасия — чистый спринтер: 500 и 1000 метров, где всё решают разгон, первый шаг и способность удержать посадку на последних метрах. На таких дистанциях некогда «добирать» — каждая десятая заложена в старте и в выходе из виража.',
+        'Поэтому сезон строится вокруг качества, а не объёма: алактатные прокаты с полным восстановлением, силовая работа с контролем скорости штанги и отдельные блоки на первый шаг. В командном спринте добавилась ещё одна задача — передача: выход из виража и эстафета должны совпадать с точностью до кадра.',
+        'Победы на первенствах России, призовые места на чемпионатах России и медаль первенства мира среди юниоров — результат этой работы над деталями. А рекорд России в командном спринте — отдельная проверка скорости: в эстафете слабое звено видно сразу, но и сильное тоже.',
       ],
       en: [
-        'Anna arrived with a solid physical base but a corner that “floated”: at speed her position collapsed and a third of the race was ridden on inertia. For the first half of the season we barely touched speed — we rebuilt technique and built the aerobic base off lactate ramp tests.',
-        'Strength work moved to the encoder: heavy squats with velocity control plus jump series delivered exactly what the start lacked — power without losing frequency. The first-100-m split improved by 0.4 s over the winter.',
-        'The record was built from small things: a stable position, a precise first step and a corner exit without rising up. The national and regional record over 500 m is not a ceiling but proof the method works: now we are building the 1000.',
+        'Anastasia is a pure sprinter: 500 and 1000 metres, where everything is decided by the acceleration, the first step and the ability to hold position over the final metres. There is no time to “make it up” in such races — every tenth is laid down in the start and in the corner exit.',
+        'That is why the season is built around quality rather than volume: alactic runs with full recovery, strength work with barbell velocity control and separate blocks for the first step. In the team sprint one more task appeared — the exchange: the corner exit and the handover have to coincide frame to frame.',
+        'Wins at the Russian junior championships, podium places at the Russian championships and a junior world championships medal are the result of that work on details. And the Russian team sprint record is a separate test of speed: in a relay the weak link is visible immediately — but so is the strong one.',
       ],
     },
+    photo: '/photos/korkina-anastasia.webp',
   },
   {
     id: 'maxim',

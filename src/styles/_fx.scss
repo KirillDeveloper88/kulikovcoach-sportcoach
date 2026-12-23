@@ -27,7 +27,9 @@
 
 // ---------- Вход страницы ----------
 .page-enter {
-  animation: pageIn 0.6s var(--ease-out) both;
+  // backwards, а не both: удержанный transform превращал main в containing block
+  // для position: fixed, и модалки позиционировались относительно страницы, а не окна.
+  animation: pageIn 0.6s var(--ease-out) backwards;
 }
 @keyframes pageIn {
   from { opacity: 0; transform: translateY(18px); }
