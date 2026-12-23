@@ -54,11 +54,14 @@ const ECG_BEAT = 'h20l6-6 6 12 6-6h14l5-3 5 3l6-18 7 26 6-12 5 4h66';
 /** 32px подводка + 4 цикла = ровно 640 единиц ширины viewBox — линия идёт от края до края. */
 const ECG_PATH = `M0 22h32${ECG_BEAT.repeat(4)}`;
 
+/** Файлы из public/ живут под base-путём сайта (GitHub Pages — /<repo>/). */
+const publicUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 /**
  * Фото спортсмена на «живом» фоне в стилистике спортивной лаборатории:
  * дышащие ауры, дрейфующая сетка, орбиты-датчики и радарный сектор.
  */
-function AthletePhoto({ athlete }: { athlete: Athlete }) {
+function AthletePhoto({ athlete, src }: { athlete: Athlete; src: string }) {
   const { L } = useI18n();
   const uid = useId().replace(/:/g, '');
   const disc = `hsl(${athlete.hue} 85% 60%)`;
@@ -89,7 +92,7 @@ function AthletePhoto({ athlete }: { athlete: Athlete }) {
           </text>
         </svg>
         <span className="ap-sweep" aria-hidden="true" />
-        <img className="athlete-img" src={athlete.photo} alt={L(athlete.name)} loading="lazy" />
+        <img className="athlete-img" src={src} alt={L(athlete.name)} loading="lazy" />
         <svg className="ap-scan" viewBox="0 0 400 480" preserveAspectRatio="none" aria-hidden="true">
           <rect className="art-scan" x="0" y="0" width="400" height="2.5" fill={disc} opacity="0.35" />
         </svg>
@@ -112,7 +115,7 @@ export function AthleteArt({ athlete }: { athlete: Athlete }) {
   const { L } = useI18n();
   const uid = useId().replace(/:/g, '');
   if (athlete.photo) {
-    return <AthletePhoto athlete={athlete} />;
+    return <AthletePhoto athlete={athlete} src={publicUrl(athlete.photo)} />;
   }
   const hue = athlete.hue;
   const disc = `hsl(${hue} 85% 60%)`;

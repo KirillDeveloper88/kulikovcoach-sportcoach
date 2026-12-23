@@ -19,7 +19,7 @@ export interface Athlete {
   distances: string[];
   stats: AthleteStat[];
   story: Localized<string[]>;
-  /** Необязательно: файл в public/photos/... — тогда карточка покажет фото вместо арта. */
+  /** Необязательно: путь к файлу в public/ от его корня — тогда карточка покажет фото вместо арта. */
   photo?: string;
 }
 
@@ -53,7 +53,7 @@ export const ATHLETES: Athlete[] = [
         'Wins at the Russian junior championships, podium places at the Russian championships and a junior world championships medal are the result of that work on details. And the Russian team sprint record is a separate test of speed: in a relay the weak link is visible immediately — but so is the strong one.',
       ],
     },
-    photo: '/photos/korkina-anastasia.webp',
+    photo: 'photos/korkina-anastasia.webp',
   },
   {
     id: 'maxim',
