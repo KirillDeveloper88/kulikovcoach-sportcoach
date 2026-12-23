@@ -51,8 +51,11 @@ function glyphFor(d: Discipline) {
 
 /** Один сердечный цикл для нижней телеметрии фото-арта (ширина — 152px). */
 const ECG_BEAT = 'h20l6-6 6 12 6-6h14l5-3 5 3l6-18 7 26 6-12 5 4h66';
-/** 32px подводка + 4 цикла = ровно 640 единиц ширины viewBox — линия идёт от края до края. */
-const ECG_PATH = `M0 22h32${ECG_BEAT.repeat(4)}`;
+/**
+ * 32px подводка + 4 цикла = ровно 640 единиц ширины viewBox — линия идёт от края до края.
+ * Базовая линия на y=26, пики до y=8: выше амплитуда при той же высоте полосы.
+ */
+const ECG_PATH = `M0 26h32${ECG_BEAT.repeat(4)}`;
 
 /** Файлы из public/ живут под base-путём сайта (GitHub Pages — /<repo>/). */
 const publicUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
@@ -97,7 +100,7 @@ function AthletePhoto({ athlete, src }: { athlete: Athlete; src: string }) {
           <rect className="art-scan" x="0" y="0" width="400" height="2.5" fill={disc} opacity="0.35" />
         </svg>
       </div>
-      <svg className="ap-ecg" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="ap-ecg" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id={`apw-${uid}`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="var(--blue)" />
